@@ -1,28 +1,49 @@
-import React from "react";
+import React, { useState } from "react";
+import StartScreen from "./StartScreen";
+import GameBoard from "./GameBoard";
 
-//include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
-
-//create your first component
 const Home = () => {
-	return (
-		<div className="text-center">
-            
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
+	const [gameStarted, setGameStarted] = useState(false);
+	const [players, setPlayers] = useState(null)
+
+	const handleStart = (data) => {
+		setPlayers(data);
+		setGameStarted(true);
+	};
+
+	// Función para volver a la portada
+ const handleGoBack = () => {
+    setGameStarted(false);
+    setPlayers({});
+  };
+
+
+	return (
+		<div className="Home">
+            {!gameStarted ? (
+				<StartScreen onStart={handleStart} />
+			) : (
+				<GameBoard playersData={players} onReset={handleGoBack} />
+			)}
 		</div>
 	);
 };
 
 export default Home;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{/*  <h2>¡Hola {players.player1} y {players.player2}! Comencemos con {players.symbol}</h2>*/}

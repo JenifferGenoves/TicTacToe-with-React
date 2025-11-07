@@ -1,0 +1,156 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: #000; /* Fondo oscuro */
+  color: #fff;
+  font-family: "Press Start 2P", monospace; /* Fuente estilo retro */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+}
+
+.start-screen {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: 8vh;
+  gap: 30px;
+  background: radial-gradient(circle at center, #111 0%, #000 100%);
+  
+}
+
+.start-screen h1 {
+  font-size: 3rem;
+  margin-bottom: 30px; /* Mantén el espacio que tenías */
+  /* Aplicar la sombra directamente al h1 */
+  text-shadow: 2px 2px #FF6AC2; 
+}
+
+.container {
+  background-color: #111;
+  border: 3px solid #FF6AC2;
+  border-radius: 12px;
+  padding: 40px 60px;
+  text-align: center;
+  box-shadow: 0 0 30px #FF6AC255;  /* para dar sombreado */
+  margin-top: 80px;
+}
+
+.container h1 {
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px #00ffcc;
+}
+
+/* .container:hover {
+  transform: translateY(-3px);
+} */
+
+.inputs {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+} 
+
+.inputs input {
+   padding: 10px;
+  font-size: 1rem;
+  border: 2px solid #FF6AC2;
+  background-color: #000;
+  color: #FF6AC2; 
+  border-radius: 8px;
+  text-align: center;
+  
+}
+
+.weapons button {
+  margin: 10px;
+  font-size: 2rem;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.weapons {
+  display: flex;
+  justify-content: center; /* Centra los botones */
+  gap: 15px; /* Controla la separación entre botones */
+  margin-top: 20px;
+}
+.weapons-btn {
+  width: 70px;
+  height: 70px;
+  font-size: 2rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  background-color: transparent;
+  border: 2px solid #FF6AC2;
+  color: #FF6AC2;
+}
+
+
+.weapons-btn.x {
+  color: #FF8888; /* Texto color Coral Suave */
+  border-color: #FF8888;
+}
+
+.weapons-btn.o {
+  color: #66D9EF; /* Texto color Cian Suave */
+  border-color: #66D9EF;
+}
+
+.selected {
+  /* background-color: #FF6AC2; */
+  color: #111;
+  box-shadow: 0 0 15px #FF6AC2;
+}
+
+
+.weapons-btn:not(.selected):hover {
+  /* Hacemos que el color se aclare un poco (efecto de neón sutil) */
+  color: #FF6AC2;
+  border-color: #FF6AC2;
+  /* Añadimos una sombra muy ligera y difusa */
+  box-shadow: 0 0 10px #FF6AC288;
+  /* Levantamos el botón sutilmente */
+  transform: translateY(-2px);
+}
+button {
+  padding: 10px 20px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.inputs input::placeholder {
+  color: #AAAAAA; /* Gris suave */
+  opacity: 1;
+}
+
+.inputs input::-moz-placeholder {
+  color: #AAAAAA;
+  opacity: 1;
+}
+
+.inputs input:-ms-input-placeholder {
+  color: #AAAAAA;
+}
+
+.start-btn {
+  /* Usamos el color de acento Magenta Suave */
+  background-color: #FF6AC2 !important; 
+  color: #111 !important; /* Texto oscuro para mayor contraste */
+  font-weight: bold;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 10px;
+  margin-top: 20px; /* El gap en .start-screen ya maneja el espaciado, pero lo dejo por si acaso */
+  transition: background-color 0.2s ease;
+  box-shadow: 0 0 10px #FF6AC255; /* Pequeña sombra que armoniza */
+}
