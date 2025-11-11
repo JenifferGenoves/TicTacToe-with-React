@@ -5,9 +5,9 @@ html, body {
   background-color: #000; /* Fondo oscuro */
   color: #fff;
   font-family: "Press Start 2P", monospace; /* Fuente estilo retro */
-  display: flex;
+  /* display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: center; */
   
 }
 

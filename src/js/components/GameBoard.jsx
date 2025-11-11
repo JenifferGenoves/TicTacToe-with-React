@@ -1,103 +1,134 @@
 import React, { useState } from "react";
+import "../../styles/index.css"
 
+const GameBoard = () => {
 
-function checkWinner(board) {
-  const combos = [
-    [0,1,2],[3,4,5],[6,7,8],
-    [0,3,6],[1,4,7],[2,5,8],
-    [0,4,8],[2,4,6]
-  ];
-  for (const [a,b,c] of combos) {
-    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-      return board[a]; // "X" o "O"
-    }
+// Tablero con posiciones
+  const [table, setTable] = useState([
+  [undefined, undefined, undefined],
+  [undefined, undefined, undefined],
+  [undefined, undefined, undefined]
+])
+
+// Turnos de jugadores
+
+const [turn, setTurn] = useState("X");
+
+// Función para cartel de ganador
+const [won, setWon] = useState(false);
+
+// Función para cambiar turno, si el turno es X cambiarlo a O
+
+const changeTurn = () => setTurn(turn === "X" ? "O" : "X")
+
+// Función que captura el evento del click
+
+const handleClick = (i, j) => {
+  if (typeof table [i][j] == "undefined") {
+      let aux = table;
+      aux[i][j] = turn;
+      setTable(aux);
+      checkWinner()
+      changeTurn();
   }
-  return null;
+  else {
+    alert ("This place is taken ... try somewhere else")
+  }
 }
 
-const GameBoard = ({ playersData, onReset }) => {
-  // playersData viene de App: { player1, player2, weapon }
-  const { player1, player2, weapon } = playersData;
+// Función para calcular el ganador
+const checkWinner = () => {
+  table.forEach((rowArr, i) => 
+    rowArr.forEach((cellValue, j) => {
+      
+      if (
+        typeof table[i][j] != "undefined" && 
+        j > 0 && j < 2 &&
+        table[i][j] == table[i][j + 1] &&
+        table[i][j] == table[i][j - 1]
 
-  // Determinación de qué símbolo usa cada jugador
-  const symbolOfPlayer1 = weapon === "X" ? "X" : "O";
-  const symbolOfPlayer2 = symbolOfPlayer1 === "X" ? "O" : "X";
+      ) {
+          console.log("ganó")
+          setWon(true);
+      }
+      
+      if (
+        typeof table[i][j] != "undefined" &&
+        i > 0 && i < 2 &&
+        table[i][j]  == table[i + 1][j] &&
+        table[i][j]  == table[i - 1][j] 
+      ) {
+        console.log("ganó")
+        setWon(true);
+      }
+        if  (
+          typeof table[1][1] != "undefined" &&
+          table[0][0] == table[1][1] &&
+          table[0][0] == table[2][2]
+        ) {
+          console.log("gano")
+          setWon(true);
+        }
+        if (
+          typeof table[1][1] != "undefined" &&
+          table[0][2] == table[1][1] &&
+          table[0][2] == table[2][0]
+        ) {
+          console.log("ganó")
+          setWon(true);
+        }
 
-  // Estados del juego
-  const [board, setBoard] = useState(Array(9).fill(null));
-  const [turn, setTurn] = useState("X"); // X inicia por convención
-  const [winner, setWinner] = useState(null); // null | "X" | "O" | "draw"
+    })
+  )
+}
 
-  function handleClick(index) {
-    if (winner) return; // si ya hay ganador, no hacer nada
-    if (board[index]) return; // casilla ocupada
-
-    const newBoard = [...board];
-    newBoard[index] = turn;
-    setBoard(newBoard);
-
-    const found = checkWinner(newBoard);
-    if (found) {
-      setWinner(found);
-      return;
-    }
-
-    // chequeo de empate
-    if (newBoard.every(cell => cell !== null)) {
-      setWinner("draw");
-      return;
-    }
-
-    // cambiar turno
-    setTurn(prev => (prev === "X" ? "O" : "X"));
-  }
-
-  function resetGame() {
-    setBoard(Array(9).fill(null));
-    setTurn("X");
-    setWinner(null);
-    // Si querés volver a la portada en vez de resetear, podés llamar onReset()
-  }
+const reset = () => {
+  setTable([
+    [undefined, undefined, undefined],
+    [undefined, undefined, undefined],
+    [undefined, undefined, undefined]
+  ]);
+  setWon(false);
+}
 
   return (
-    <div className="game-screen">
-      <div className="info">
-        <div className="players">
-          <span className="player">{player1} ({symbolOfPlayer1})</span>
-          <span className="vs">vs</span>
-          <span className="player">{player2} ({symbolOfPlayer2})</span>
-        </div>
+    <div className="text-center d-flex flex-column w-50 mx-auto my-5">
 
-        <div className="status">
-          {winner === null ? (
-            <p>Turno: <strong>{turn}</strong></p>
-          ) : winner === "draw" ? (
-            <p>Empate 🤝</p>
-          ) : (
-            <p>Ganó: <strong>{winner === symbolOfPlayer1 ? player1 : player2} ({winner})</strong></p>
-          )}
-        </div>
-      </div>
-
-      <div className="board">
-        {board.map((cell, idx) => (
-          <button
-            key={idx}
-            className={`cell ${cell ? "filled" : ""}`}
-            onClick={() => handleClick(idx)}
-            aria-label={`Cell ${idx}`}
-          >
-            {cell}
-          </button>
-        ))}
-      </div>
-
-      <div className="controls">
-        <button onClick={resetGame} className="reset">Reiniciar</button>
-        <button onClick={onReset} className="back">Volver a portada</button>
-      </div>
+      <h1>
+        TIC TAC TOE
+        <br/>
+        It's {turn} turn </h1>
+      
+      <h2 className= {won ? "show" : "hide" }>Congrats player {turn}, you won!!!</h2>
+      
+      
+      <table>
+        <tbody>
+          {/* Mapear la matriz principal para crear Filas (<tr>) */}
+          {table.map((rowArr, i) => (
+            <tr key={i}> 
+              {/* Mapear cada fila para crear Celdas col (<td>) */}
+              {rowArr.map((cellValue, j) => (
+                <td 
+                  key={j} 
+                  // Pasar la función con las coordenadas de la celda (i, j)
+                  onClick={() => handleClick(i, j)} 
+                  // Clase para el estilo visual de la celda
+                  className="game-cell" 
+                >
+                  {cellValue} {/* 4. Muestra el contenido (X, O, o vacío) */}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <button className="btn btn-primary" onClick={reset}>Play Again</button>
     </div>
-  );
+
+  )
 }
+
+
 
 export default GameBoard;
