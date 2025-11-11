@@ -3,131 +3,107 @@ import "../../styles/index.css"
 
 const GameBoard = () => {
 
-// Tablero con posiciones
-  const [table, setTable] = useState([
-  [undefined, undefined, undefined],
-  [undefined, undefined, undefined],
-  [undefined, undefined, undefined]
-])
-
-// Turnos de jugadores
-
+  // Crear table 3x3 con valores null
+const [table, setTable] = useState(Array(3).fill().map(() => Array(3).fill(null)));
 const [turn, setTurn] = useState("X");
+const [winner, setWinner] = useState(null);
+const [isDraw, setIsDraw] = useState(false);
 
-// Función para cartel de ganador
-const [won, setWon] = useState(false);
 
-// Función para cambiar turno, si el turno es X cambiarlo a O
+// Cambiar turno
 
-const changeTurn = () => setTurn(turn === "X" ? "O" : "X")
+const changeTurn = () => setTurn(turn === "X" ? "O" : "X");
 
-// Función que captura el evento del click
+// Verificar ganador
 
-const handleClick = (i, j) => {
-  if (typeof table [i][j] == "undefined") {
-      let aux = table;
-      aux[i][j] = turn;
-      setTable(aux);
-      checkWinner()
-      changeTurn();
+const checkWinner = (board) => {
+  const combos = [
+    // Filas ganadoras
+    [[0,0], [0,1],[0,2]],
+    [[1,0], [1,1],[1,2]],
+    [[2,0], [2,1],[2,2]],
+    // columnas
+    [[0,0],[1,0],[2,0]],
+    [[0,1],[1,1],[2,1]],
+    [[0,2],[1,2],[2,2]],
+    //Diagonales
+    [[0,0],[1,1],[2,2]],
+    [[0,2],[1,1],[2,0]],
+  ];
+
+  for(const combo of combos) {
+    const [a, b, c] = combo;
+    const val = board[a[0]][a[1]];
+    if (val && val === board [b[0]][b[1]] && val === board[c[0]][c[1]]) {
+      setWinner(val); // devuelve "X" o "O"
+      setIsDraw(false) // reinicio empate
+      return true;
+    }
   }
-  else {
-    alert ("This place is taken ... try somewhere else")
+  // Si nadie ganó revisar si tablero esta lleno
+const isFull = board.every(row => row.every(cell => cell !== null));
+
+  if (isFull) {
+    setIsDraw(true);
   }
-}
+  return false;
+};
 
-// Función para calcular el ganador
-const checkWinner = () => {
-  table.forEach((rowArr, i) => 
-    rowArr.forEach((cellValue, j) => {
-      
-      if (
-        typeof table[i][j] != "undefined" && 
-        j > 0 && j < 2 &&
-        table[i][j] == table[i][j + 1] &&
-        table[i][j] == table[i][j - 1]
 
-      ) {
-          console.log("ganó")
-          setWon(true);
-      }
-      
-      if (
-        typeof table[i][j] != "undefined" &&
-        i > 0 && i < 2 &&
-        table[i][j]  == table[i + 1][j] &&
-        table[i][j]  == table[i - 1][j] 
-      ) {
-        console.log("ganó")
-        setWon(true);
-      }
-        if  (
-          typeof table[1][1] != "undefined" &&
-          table[0][0] == table[1][1] &&
-          table[0][0] == table[2][2]
-        ) {
-          console.log("gano")
-          setWon(true);
-        }
-        if (
-          typeof table[1][1] != "undefined" &&
-          table[0][2] == table[1][1] &&
-          table[0][2] == table[2][0]
-        ) {
-          console.log("ganó")
-          setWon(true);
-        }
 
-    })
-  )
-}
+// Cuando el jugador hace click
+  const handleClick = (i, j) => {
+    if (winner || isDraw) return; // no permitir seguir jugando si ya terminó
+    if (!table[i][j]) {
+      const newTable = table.map(row => [...row]); // copia 
+      newTable[i][j] = turn;
+      setTable(newTable);
+      if (!checkWinner(newTable)) changeTurn();
+    }
+  };
 
-const reset = () => {
-  setTable([
-    [undefined, undefined, undefined],
-    [undefined, undefined, undefined],
-    [undefined, undefined, undefined]
-  ]);
-  setWon(false);
-}
+  // Reiniciar juego
+  const reset = () => {
+    setTable(Array(3).fill().map(() => Array(3).fill(null)));
+    setTurn("X");
+    setWinner(null);
+    setIsDraw(false);
+  };
 
   return (
     <div className="text-center d-flex flex-column w-50 mx-auto my-5">
+      <h1 className="my-3">TIC TAC TOE</h1>
 
-      <h1>
-        TIC TAC TOE
-        <br/>
-        It's {turn} turn </h1>
-      
-      <h2 className= {won ? "show" : "hide" }>Congrats player {turn}, you won!!!</h2>
-      
-      
+      {/* Estado del juego */}
+      {!winner && !isDraw && <h3>It's {turn}'s turn</h3>}
+      {winner && <h2>🎉 Congrats player {winner}, you won!!! 🎉</h2>}
+      {isDraw && !winner && <h2>🤝 It's a draw! 🤝</h2>}
+
+      {/* Tablero */}
       <table>
         <tbody>
-          {/* Mapear la matriz principal para crear Filas (<tr>) */}
           {table.map((rowArr, i) => (
-            <tr key={i}> 
-              {/* Mapear cada fila para crear Celdas col (<td>) */}
+            <tr key={i}>
               {rowArr.map((cellValue, j) => (
-                <td 
-                  key={j} 
-                  // Pasar la función con las coordenadas de la celda (i, j)
-                  onClick={() => handleClick(i, j)} 
-                  // Clase para el estilo visual de la celda
-                  className="game-cell" 
+                <td
+                  key={j}
+                  onClick={() => handleClick(i, j)}
+                  className="game-cell"
                 >
-                  {cellValue} {/* 4. Muestra el contenido (X, O, o vacío) */}
+                  {cellValue || ""}
                 </td>
               ))}
             </tr>
           ))}
         </tbody>
       </table>
-      <button className="btn btn-primary" onClick={reset}>Play Again</button>
-    </div>
 
-  )
-}
+      <button className="btn btn-primary mt-3" onClick={reset}>
+        Play Again
+      </button>
+    </div>
+  );
+};
 
 
 
