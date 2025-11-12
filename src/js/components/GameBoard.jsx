@@ -1,110 +1,104 @@
 import React, { useState } from "react";
-import "../../styles/index.css"
-
-const GameBoard = () => {
-
-  // Crear table 3x3 con valores null
-const [table, setTable] = useState(Array(3).fill().map(() => Array(3).fill(null)));
-const [turn, setTurn] = useState("X");
-const [winner, setWinner] = useState(null);
-const [isDraw, setIsDraw] = useState(false);
 
 
-// Cambiar turno
-
-const changeTurn = () => setTurn(turn === "X" ? "O" : "X");
-
-// Verificar ganador
-
-const checkWinner = (board) => {
+function checkWinner(board) {
   const combos = [
-    // Filas ganadoras
-    [[0,0], [0,1],[0,2]],
-    [[1,0], [1,1],[1,2]],
-    [[2,0], [2,1],[2,2]],
-    // columnas
-    [[0,0],[1,0],[2,0]],
-    [[0,1],[1,1],[2,1]],
-    [[0,2],[1,2],[2,2]],
-    //Diagonales
-    [[0,0],[1,1],[2,2]],
-    [[0,2],[1,1],[2,0]],
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
   ];
-
-  for(const combo of combos) {
-    const [a, b, c] = combo;
-    const val = board[a[0]][a[1]];
-    if (val && val === board [b[0]][b[1]] && val === board[c[0]][c[1]]) {
-      setWinner(val); // devuelve "X" o "O"
-      setIsDraw(false) // reinicio empate
-      return true;
+  for (const [a,b,c] of combos) {
+    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+      return board[a]; // "X" o "O"
     }
   }
-  // Si nadie ganó revisar si tablero esta lleno
-const isFull = board.every(row => row.every(cell => cell !== null));
+  return null;
+}
 
-  if (isFull) {
-    setIsDraw(true);
-  }
-  return false;
-};
+const GameBoard = ({ playersData, onReset }) => {
+  // playersData viene de App: { player1, player2, weapon }
+  const { player1, player2, weapon } = playersData;
 
+  // Determinación de qué símbolo usa cada jugador
+  const symbolOfPlayer1 = weapon === "X" ? "X" : "O";
+  const symbolOfPlayer2 = symbolOfPlayer1 === "X" ? "O" : "X";
 
+  // Estados del juego
+  const [board, setBoard] = useState(Array(9).fill(null));
+  const [turn, setTurn] = useState(weapon); 
+  const [winner, setWinner] = useState(null); // null | "X" | "O" | "draw"
 
-// Cuando el jugador hace click
-  const handleClick = (i, j) => {
-    if (winner || isDraw) return; // no permitir seguir jugando si ya terminó
-    if (!table[i][j]) {
-      const newTable = table.map(row => [...row]); // copia 
-      newTable[i][j] = turn;
-      setTable(newTable);
-      if (!checkWinner(newTable)) changeTurn();
+  function handleClick(index) {
+    if (winner) return; // si ya hay ganador, no hacer nada
+    if (board[index]) return; // casilla ocupada
+
+    const newBoard = [...board];
+    newBoard[index] = turn;
+    setBoard(newBoard);
+
+    const found = checkWinner(newBoard);
+    if (found) {
+      setWinner(found);
+      return;
     }
-  };
 
-  // Reiniciar juego
-  const reset = () => {
-    setTable(Array(3).fill().map(() => Array(3).fill(null)));
+    // chequeo de empate
+    if (newBoard.every(cell => cell !== null)) {
+      setWinner("draw");
+      return;
+    }
+
+    // cambiar turno
+    setTurn(prev => (prev === "X" ? "O" : "X"));
+  }
+
+  function resetGame() {
+    setBoard(Array(9).fill(null));
     setTurn("X");
     setWinner(null);
-    setIsDraw(false);
-  };
+    // Si querés volver a la portada en vez de resetear, podés llamar onReset()
+  }
 
   return (
-    <div className="text-center d-flex flex-column w-50 mx-auto my-5">
-      <h1 className="my-3">TIC TAC TOE</h1>
+    <div className="game-screen">
+      <h1>TicTacToe in React</h1>
+      <div className="info">
+        <div className="players">
+          <span className="player">{player1} ({symbolOfPlayer1})</span>
+          <span className="vs">vs</span>
+          <span className="player">{player2} ({symbolOfPlayer2})</span>
+        </div>
 
-      {/* Estado del juego */}
-      {!winner && !isDraw && <h3>It's {turn}'s turn</h3>}
-      {winner && <h2>🎉 Congrats player {winner}, you won!!! 🎉</h2>}
-      {isDraw && !winner && <h2>🤝 It's a draw! 🤝</h2>}
+        <div className="status">
+          {winner === null ? (
+            <p>Turn: <strong>{turn}</strong></p>
+          ) : winner === "draw" ? (
+            <p>Draw 🤝</p>
+          ) : (
+            <p>Win: <strong>{winner === symbolOfPlayer1 ? player1 : player2} ({winner}) 🎉</strong></p>
+          )}
+        </div>
+      </div>
 
-      {/* Tablero */}
-      <table>
-        <tbody>
-          {table.map((rowArr, i) => (
-            <tr key={i}>
-              {rowArr.map((cellValue, j) => (
-                <td
-                  key={j}
-                  onClick={() => handleClick(i, j)}
-                  className="game-cell"
-                >
-                  {cellValue || ""}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="board">
+        {board.map((cell, idx) => (
+          <button
+            key={idx}
+            className={`cell ${cell ? "filled" : ""} ${cell === "X" ? "x-symbol" : cell === "O" ? "o-symbol" : ""}`}
+            onClick={() => handleClick(idx)}
+            aria-label={`Cell ${idx}`}
+          >
+            {cell}
+          </button>
+        ))}
+      </div>
 
-      <button className="btn btn-primary mt-3" onClick={reset}>
-        Play Again
-      </button>
+      <div className="controls">
+        <button onClick={resetGame} className="btn-reset">Restart</button>
+        <button onClick={onReset} className="btn-back">Back to homepage</button>
+      </div>
     </div>
   );
-};
-
-
+}
 
 export default GameBoard;
