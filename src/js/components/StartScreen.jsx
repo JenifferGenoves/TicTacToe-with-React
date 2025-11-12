@@ -7,6 +7,7 @@ const StartScreen = ({ onStart }) => {
     const [player1, setPlayer1] = useState("");
     const [player2, setPlayer2] = useState("");
     const [weapon, setWeapon] = useState("");
+    
 
     // Creación de la función de validación
     const handleStart = () => {

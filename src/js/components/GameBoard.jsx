@@ -25,7 +25,7 @@ const GameBoard = ({ playersData, onReset }) => {
 
   // Estados del juego
   const [board, setBoard] = useState(Array(9).fill(null));
-  const [turn, setTurn] = useState("X"); // X inicia por convención
+  const [turn, setTurn] = useState(weapon); 
   const [winner, setWinner] = useState(null); // null | "X" | "O" | "draw"
 
   function handleClick(index) {
