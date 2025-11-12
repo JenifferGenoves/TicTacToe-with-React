@@ -59,7 +59,7 @@ html, body {
 } 
 
 .inputs input {
-   padding: 10px;
+  padding: 10px;
   font-size: 1rem;
   border: 2px solid #FF6AC2;
   background-color: #000;
@@ -78,8 +78,8 @@ html, body {
 
 .weapons {
   display: flex;
-  justify-content: center; /* Centra los botones */
-  gap: 15px; /* Controla la separación entre botones */
+  justify-content: center; 
+  gap: 15px;
   margin-top: 20px;
 }
 .weapons-btn {

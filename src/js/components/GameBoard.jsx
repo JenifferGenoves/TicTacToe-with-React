@@ -61,6 +61,7 @@ const GameBoard = ({ playersData, onReset }) => {
 
   return (
     <div className="game-screen">
+      <h1>TicTacToe in React</h1>
       <div className="info">
         <div className="players">
           <span className="player">{player1} ({symbolOfPlayer1})</span>
@@ -70,11 +71,11 @@ const GameBoard = ({ playersData, onReset }) => {
 
         <div className="status">
           {winner === null ? (
-            <p>Turno: <strong>{turn}</strong></p>
+            <p>Turn: <strong>{turn}</strong></p>
           ) : winner === "draw" ? (
-            <p>Empate 🤝</p>
+            <p>Draw 🤝</p>
           ) : (
-            <p>Ganó: <strong>{winner === symbolOfPlayer1 ? player1 : player2} ({winner})</strong></p>
+            <p>Win: <strong>{winner === symbolOfPlayer1 ? player1 : player2} ({winner}) 🎉</strong></p>
           )}
         </div>
       </div>
@@ -83,7 +84,7 @@ const GameBoard = ({ playersData, onReset }) => {
         {board.map((cell, idx) => (
           <button
             key={idx}
-            className={`cell ${cell ? "filled" : ""}`}
+            className={`cell ${cell ? "filled" : ""} ${cell === "X" ? "x-symbol" : cell === "O" ? "o-symbol" : ""}`}
             onClick={() => handleClick(idx)}
             aria-label={`Cell ${idx}`}
           >
@@ -93,8 +94,8 @@ const GameBoard = ({ playersData, onReset }) => {
       </div>
 
       <div className="controls">
-        <button onClick={resetGame} className="reset">Reiniciar</button>
-        <button onClick={onReset} className="back">Volver a portada</button>
+        <button onClick={resetGame} className="btn-reset">Restart</button>
+        <button onClick={onReset} className="btn-back">Back to homepage</button>
       </div>
     </div>
   );
