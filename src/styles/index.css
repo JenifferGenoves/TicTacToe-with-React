@@ -62,3 +62,9 @@
   color: #66D9EF; /* rosa vibrante */
   text-shadow: 0 0 8px #66d9ef88;
 }
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 30px; 
+  text-shadow: 2px 2px #FF6AC2; 
+}

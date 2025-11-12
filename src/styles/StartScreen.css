@@ -5,9 +5,9 @@ html, body {
   background-color: #000; /* Fondo oscuro */
   color: #fff;
   font-family: "Press Start 2P", monospace; /* Fuente estilo retro */
-  /* display: flex;
+  display: flex;
   justify-content: center;
-  align-items: center; */
+  align-items: center;
   
 }
 
@@ -26,8 +26,7 @@ html, body {
 
 .start-screen h1 {
   font-size: 3rem;
-  margin-bottom: 30px; /* Mantén el espacio que tenías */
-  /* Aplicar la sombra directamente al h1 */
+  margin-bottom: 30px; 
   text-shadow: 2px 2px #FF6AC2; 
 }
 
@@ -97,12 +96,12 @@ html, body {
 
 
 .weapons-btn.x {
-  color: #FF8888; /* Texto color Coral Suave */
+  color: #FF8888; 
   border-color: #FF8888;
 }
 
 .weapons-btn.o {
-  color: #66D9EF; /* Texto color Cian Suave */
+  color: #66D9EF; 
   border-color: #66D9EF;
 }
 
@@ -150,7 +149,7 @@ button {
   border: none;
   padding: 10px 25px;
   border-radius: 10px;
-  margin-top: 20px; /* El gap en .start-screen ya maneja el espaciado, pero lo dejo por si acaso */
+  margin-top: 20px; 
   transition: background-color 0.2s ease;
   box-shadow: 0 0 10px #FF6AC255; /* Pequeña sombra que armoniza */
 }
